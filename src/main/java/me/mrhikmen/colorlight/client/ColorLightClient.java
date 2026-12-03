@@ -77,9 +77,10 @@ public class ColorLightClient implements ClientModInitializer {
                 ColorLightBlockRegistry.load(config);
         });
 
+        //When moving to another dimension, new lighting is created.
         ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, sender) -> {
-            ColorLightEngineHolder.set(null);
-            ColorLightEngineHolder.set(client.level);
+            ColorLightEngineHolder.set(null); //clearing memory
+            ColorLightEngineHolder.set(client.level); //construction of new lighting
         });
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ColorLightEngineHolder.set(null));
