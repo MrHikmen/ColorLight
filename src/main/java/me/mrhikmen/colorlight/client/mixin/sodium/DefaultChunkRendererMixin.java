@@ -3,7 +3,6 @@ package me.mrhikmen.colorlight.client.mixin.sodium;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.textures.GpuSampler;
 
 import me.mrhikmen.colorlight.client.core.render.gpu.ColorLightGpu;
 import me.mrhikmen.colorlight.client.core.render.gpu.SodiumHookMarkers;
@@ -22,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Binds the light volume's buffers for every terrain draw, right after Sodium set the pipeline up. */
+/** Binds the light volume's buffers for every terrain draw, right after Sodium sets the draw context. */
 @Mixin(DefaultChunkRenderer.class)
 public abstract class DefaultChunkRendererMixin implements SodiumHookMarkers.Draw {
 
@@ -30,7 +29,7 @@ public abstract class DefaultChunkRendererMixin implements SodiumHookMarkers.Dra
             method = "render",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/caffeinemc/mods/sodium/client/gpu/device/context/DrawContext;setContext(Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V",
+                    target = "Lnet/caffeinemc/mods/sodium/client/gpu/device/context/DrawContext;setContext(Lcom/mojang/renderpearl/api/commands/RenderPass;Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V",
                     shift = At.Shift.AFTER
             ),
             require = 0
@@ -42,11 +41,12 @@ public abstract class DefaultChunkRendererMixin implements SodiumHookMarkers.Dra
                                             FogParameters parameters,
                                             boolean indexedRenderingEnabled,
                                             RenderPass pass,
-                                            GpuSampler terrainSampler,
                                             GpuBufferSlice uniformData,
                                             GpuBuffer sectionTimeInfo,
                                             @Nullable OitStage stage,
+                                            boolean hasWaterMask,
                                             CallbackInfo ci) {
         ColorLightGpu.onDraw(pass, camera.intX, camera.intY, camera.intZ, camera.fracX, camera.fracY, camera.fracZ);
     }
 }
+

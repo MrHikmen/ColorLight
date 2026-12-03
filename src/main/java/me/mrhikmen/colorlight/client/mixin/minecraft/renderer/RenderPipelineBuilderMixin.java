@@ -1,7 +1,7 @@
 package me.mrhikmen.colorlight.client.mixin.minecraft.renderer;
 
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.ShaderType;
 
 import me.mrhikmen.colorlight.client.core.render.gpu.ColorLightGpu;

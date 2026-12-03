@@ -7,7 +7,7 @@ package me.mrhikmen.colorlight.client.core.render.gpu;
  */
 public final class SodiumHookMarkers {
 
-    /** Added to {@code ShaderChunkRenderer}. */
+    /** Added to {@code SodiumTerrainPipelines}. */
     public interface Shader {
     }
 

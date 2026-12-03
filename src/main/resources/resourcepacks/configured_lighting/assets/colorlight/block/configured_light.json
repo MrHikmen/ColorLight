@@ -60,6 +60,7 @@
   "minecraft:sculk_catalyst": {"color": [0, 240, 255]},
   "minecraft:enchanting_table": {"color": [0, 240, 255]},
   "minecraft:beacon": {"color": [0, 240, 255]},
+  "minecraft:ice_crystal": {"color": [0, 240, 255]},
 
   "minecraft:copper_torch": {"color": [120, 255, 120]},
   "minecraft:copper_wall_torch": {"color": [120, 255, 120]},

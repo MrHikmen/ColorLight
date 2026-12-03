@@ -11,7 +11,7 @@ import me.mrhikmen.colorlight.client.core.light.runtime.ColorLightDirtyFlusher;
 import me.mrhikmen.colorlight.client.core.light.engine.ColorLightEngineHolder;
 import me.mrhikmen.colorlight.client.core.resourcepack.script.DataRuntime;
 import me.mrhikmen.colorlight.client.core.light.command.ColorLightCommand;
-import me.mrhikmen.colorlight.client.core.render.ModelPlugin;
+//import me.mrhikmen.colorlight.client.core.render.ModelPlugin;
 import me.mrhikmen.colorlight.client.core.render.gpu.ColorLightGpu;
 import me.mrhikmen.colorlight.client.compat.lod.LodLightHub;
 import me.mrhikmen.colorlight.client.compat.lod.voxy.LodLight;
@@ -25,7 +25,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+//import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 
@@ -67,7 +67,7 @@ public class ColorLightClient implements ClientModInitializer {
             LodLightHub.shutdown();
         });
 
-        ModelLoadingPlugin.register(new ModelPlugin());
+//        ModelLoadingPlugin.register(new ModelPlugin());
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> ColorLightEngineHolder.set(client.level));
         // Block tags (used by colorlight.tag / "#minecraft:candles" in block scripts) only exist once the server has

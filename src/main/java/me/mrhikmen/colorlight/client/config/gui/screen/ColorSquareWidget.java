@@ -14,7 +14,7 @@ public class ColorSquareWidget extends ColorPickerWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int x0 = this.getX();
         int y0 = this.getY();
         int w = this.getWidth();
@@ -41,7 +41,7 @@ public class ColorSquareWidget extends ColorPickerWidget {
     protected void applyFromMouse(MouseButtonEvent event) {
         float relX = (float) ((event.x() - this.getX()) / (double) this.getWidth());
         float relY = (float) ((event.y() - this.getY()) / (double) this.getHeight());
-        this.color.onSquareClick(Mth.clamp(relX, 0f, 1f), Mth.clamp(relY, 0f, 1f));
+        this.color.onSquareClick(Math.clamp(relX, 0f, 1f), Math.clamp(relY, 0f, 1f));
         this.onChange.run();
     }
 

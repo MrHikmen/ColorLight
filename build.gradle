@@ -48,8 +48,8 @@ dependencies {
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-    implementation "maven.modrinth:AANobbMI:B2hHu7Uv"
+    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    implementation files("libs/sodium-fabric-0.9.3-SNAPSHOT+mc26.4p1-local.jar")
 
     //Compat:
     //LDL

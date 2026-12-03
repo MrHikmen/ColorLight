@@ -7,7 +7,7 @@ import com.mojang.renderpearl.api.pipeline.UniformType;
 import me.mrhikmen.colorlight.client.core.render.gpu.ColorLightGpu;
 import me.mrhikmen.colorlight.client.core.render.gpu.SodiumHookMarkers;
 
-import net.caffeinemc.mods.sodium.client.render.chunk.ShaderChunkRenderer;
+import net.caffeinemc.mods.sodium.client.render.chunk.shader.SodiumTerrainPipelines;
 import net.minecraft.resources.Identifier;
 
 import org.spongepowered.asm.mixin.Final;
@@ -19,19 +19,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Points Sodium's terrain pipelines at ColorLight's shader copy and gives them the two extra buffers it reads.
- * <p>
- * Every injector here is {@code require = 0}: if Sodium's code changed so that one doesn't match, the game still
- * starts and {@code ColorLightGpu.onDraw} notices the missing piece and falls back to vertex colours.
- */
-@Mixin(ShaderChunkRenderer.class)
-public abstract class ShaderChunkRendererMixin implements SodiumHookMarkers.Shader {
+@Mixin(SodiumTerrainPipelines.class)
+public abstract class SodiumTerrainPipelinesMixin implements SodiumHookMarkers.Shader {
 
-    /**
-     * The bind group that holds {@code u_LightTex}. Sodium adds it to every pipeline that samples light (including the
-     * order-independent-transparency accumulate stage), so extending it reaches all of them.
-     */
+    /** Sodium declares LIGHT_GROUP on SodiumTerrainPipelines, not ShaderChunkRenderer. */
     @Mutable
     @Shadow
     @Final
@@ -52,29 +43,29 @@ public abstract class ShaderChunkRendererMixin implements SodiumHookMarkers.Shad
     }
 
     @ModifyArg(
-            method = {"createShader", "createOITShader"},
+            method = {"createShader"},
             at = @At(value = "INVOKE", target = "withVertexShader"),
             index = 0,
             require = 0
     )
-    private Identifier colorlight$vertexShader(Identifier original) {
+    private static Identifier colorlight$vertexShader(Identifier original) {
         if (ColorLightGpu.gpuMode() && ColorLightGpu.SODIUM_TERRAIN_SHADER.equals(original)) {
             ColorLightGpu.vertexRedirected = true;
-            return ColorLightGpu.terrainShader();
+            return ColorLightGpu.COLORLIGHT_TERRAIN_SHADER;
         }
         return original;
     }
 
     @ModifyArg(
-            method = {"createShader", "createOITShader"},
+            method = {"createShader"},
             at = @At(value = "INVOKE", target = "withFragmentShader"),
             index = 0,
             require = 0
     )
-    private Identifier colorlight$fragmentShader(Identifier original) {
+    private static Identifier colorlight$fragmentShader(Identifier original) {
         if (ColorLightGpu.gpuMode() && ColorLightGpu.SODIUM_TERRAIN_SHADER.equals(original)) {
             ColorLightGpu.fragmentRedirected = true;
-            return ColorLightGpu.terrainShader();
+            return ColorLightGpu.COLORLIGHT_TERRAIN_SHADER;
         }
         return original;
     }

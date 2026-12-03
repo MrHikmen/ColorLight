@@ -23,7 +23,7 @@ public class HueBarWidget extends ColorPickerWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int x0 = this.getX();
         int y0 = this.getY();
         int w = this.getWidth();
@@ -45,7 +45,7 @@ public class HueBarWidget extends ColorPickerWidget {
     @Override
     protected void applyFromMouse(MouseButtonEvent event) {
         float relY = (float) ((event.y() - this.getY()) / (double) this.getHeight());
-        this.color.onHueBarClick(Mth.clamp(relY, 0f, 1f));
+        this.color.onHueBarClick(Math.clamp(relY, 0f, 1f));
         this.onChange.run();
     }
 }
