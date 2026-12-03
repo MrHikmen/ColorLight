@@ -8,11 +8,11 @@
   "minecraft:verdant_froglight": {"color": [120, 255, 120]},
   "minecraft:pearlescent_froglight": {"color": [100, 0, 225]},
 
-  "minecraft:cave_vines": {"color": [195, 255, 100]},
-  "minecraft:cave_vines_plant": {"color": [195, 255, 100]},
+  "minecraft:cave_vines": {"hex": "c0ff1f"},
+  "minecraft:cave_vines_plant": {"hex": "c0ff1f"},
 
-  "minecraft:lava": {"color": [138, 0, 0]},
-  "minecraft:lava_cauldron": {"color": [138, 0, 0]},
+  "minecraft:lava": {"color": [255, 0, 0], "light": 12},
+  "minecraft:lava_cauldron": {"color": [255, 0, 0], "light": 12},
 
   "minecraft:glowstone": {"color": [255, 255, 80]},
   "minecraft:shroomlight": {"color": [255, 255, 80]},

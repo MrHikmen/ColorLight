@@ -18,6 +18,7 @@ import me.mrhikmen.colorlight.client.compat.lod.voxy.LodLight;
 import me.mrhikmen.colorlight.client.compat.lod.dh.DhLodLight;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -75,6 +76,12 @@ public class ColorLightClient implements ClientModInitializer {
             if (isClient)
                 ColorLightBlockRegistry.load(config);
         });
+
+        ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, sender) -> {
+            ColorLightEngineHolder.set(null);
+            ColorLightEngineHolder.set(client.level);
+        });
+
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ColorLightEngineHolder.set(null));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> ColorLightEngineHolder.tick());
