@@ -32,6 +32,8 @@ import java.util.Objects;
 public class ColorLightConfig {
 
     public boolean ENABLE = true;
+    public boolean RPEnable = true;
+
     public int lightRangeBlocks = 15;
     public boolean SMOOTH_LIGHTING = true;
     public float TINT_GAMMA = 0.55f;
@@ -39,7 +41,7 @@ public class ColorLightConfig {
     public String DYNAMIC_PROPAGATION = "colorlight:smooth";
 
     public boolean GPU_PIPELINE = true;
-    public int GPU_LIGHT_SECTIONS = 768;
+    public int GPU_LIGHT_SECTIONS = 4096;
 
     public int BRIGHTNESS_WEIGHT     = 100;
     public int LOCAL_WEIGHT          = 100;
@@ -74,7 +76,7 @@ public class ColorLightConfig {
 
     public boolean WHITE_OVERLAY = true;
     public int WHITE_SPREAD = 20;
-    public int WHITE_COVER_PERCENT = 50;
+    public int WHITE_COVER_PERCENT = 100;
     public boolean WHITE_EVICTS = false;
 
     public int FLOOD_THREADS = 0;

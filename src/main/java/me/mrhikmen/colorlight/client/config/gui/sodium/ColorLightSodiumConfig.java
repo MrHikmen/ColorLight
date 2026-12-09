@@ -65,7 +65,7 @@ public class ColorLightSodiumConfig implements ConfigEntryPoint {
                                 .setTooltip(Translatable.TEXTURES_Tooltip)
                                 .setStorageHandler(this::save)
                                 .setBinding(ColorLightResourcePack::setEnabled, ColorLightResourcePack::isEnabled)
-                                .setDefaultValue(false)
+                                .setDefaultValue(config.RPEnable)
                         )
                 )
                 .addOptionGroup(builder.createOptionGroup()
